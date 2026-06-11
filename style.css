@@ -529,4 +529,45 @@ main {
     .timer .big {
         font-size: 46px;
     }
+    header {
+        flex-wrap: nowrap;
+        padding: 12px 14px;
+        gap: 8px;
+    }
+    .brand {
+        gap: 8px;
+        min-width: 0;
+        flex-shrink: 1;
+    }
+    .glyphs {
+        display: none;
+    }
+    .brand-title {
+        font-size: 15px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .brand-title small {
+        display: none;
+    }
+    .stat {
+        padding: 4px 8px;
+        flex-shrink: 0;
+    }
+    .stat .label {
+        font-size: 9px;
+    }
+    .stat .value {
+        font-size: 15px;
+    }
+    .stat .value.mono {
+        font-size: 14px;
+    }
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
 }
