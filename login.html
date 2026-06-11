@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uz">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PS Klub — Kirish</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+        <style>
+            .login-wrap {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+            }
+            .login-box {
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 22px;
+                padding: 36px 32px 32px;
+                width: 100%;
+                max-width: 380px;
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+            }
+            .login-brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 32px;
+            }
+            .login-glyphs {
+                display: flex;
+                gap: 10px;
+                font-size: 22px;
+                color: var(--ps-blue);
+            }
+            .login-title {
+                font-size: 22px;
+                font-weight: 800;
+                letter-spacing: 0.5px;
+                text-align: center;
+            }
+            .login-title small {
+                display: block;
+                font-weight: 500;
+                font-size: 11px;
+                letter-spacing: 2.5px;
+                color: var(--muted);
+                text-transform: uppercase;
+                margin-top: 2px;
+            }
+            .login-field {
+                margin-bottom: 14px;
+            }
+            .login-field label {
+                display: block;
+                font-size: 11px;
+                color: var(--muted);
+                margin-bottom: 7px;
+                text-transform: uppercase;
+                letter-spacing: 1.2px;
+                font-weight: 600;
+            }
+            .login-field .input-wrap {
+                position: relative;
+            }
+            .login-field .prefix {
+                position: absolute;
+                left: 14px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--muted);
+                font-size: 14px;
+                font-weight: 600;
+                pointer-events: none;
+                font-family: "JetBrains Mono", monospace;
+            }
+            .login-field input {
+                width: 100%;
+                background: var(--surface-2);
+                border: 1px solid var(--line);
+                color: var(--text);
+                padding: 13px 14px;
+                border-radius: 12px;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 15px;
+                transition: border-color 0.15s;
+            }
+            .login-field input.has-prefix {
+                padding-left: 44px;
+            }
+            .login-field input:focus {
+                outline: none;
+                border-color: var(--ps-blue);
+            }
+            .login-field input.error {
+                border-color: var(--red);
+            }
+            .login-error {
+                display: none;
+                color: var(--red);
+                font-size: 12.5px;
+                margin-top: 16px;
+                text-align: center;
+                background: rgba(255, 77, 94, 0.08);
+                border: 1px solid rgba(255, 77, 94, 0.25);
+                border-radius: 10px;
+                padding: 10px 14px;
+            }
+            .login-error.show {
+                display: block;
+            }
+            .btn-login {
+                width: 100%;
+                margin-top: 20px;
+                padding: 14px;
+                border-radius: 13px;
+                border: none;
+                cursor: pointer;
+                font-family: inherit;
+                font-weight: 700;
+                font-size: 15px;
+                background: var(--ps-blue-deep);
+                color: #fff;
+                transition: background 0.15s, transform 0.1s;
+                letter-spacing: 0.3px;
+            }
+            .btn-login:hover {
+                background: var(--ps-blue);
+            }
+            .btn-login:active {
+                transform: scale(0.98);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="login-wrap">
+            <div class="login-box">
+                <div class="login-brand">
+                    <div class="login-glyphs">
+                        <span>△</span><span>○</span><span>✕</span><span>□</span>
+                    </div>
+                    <div class="login-title">
+                        PS Klub
+                        <small>Vaqt boshqaruvi</small>
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label>Telefon raqam</label>
+                    <div class="input-wrap">
+                        <span class="prefix">+998</span>
+                        <input
+                            type="tel"
+                            id="phone"
+                            class="has-prefix"
+                            placeholder="XXXXXXXXX"
+                            maxlength="9"
+                            autocomplete="username"
+                        />
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label>Parol</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="••••••"
+                        autocomplete="current-password"
+                    />
+                </div>
+
+                <div class="login-error" id="loginError">
+                    Telefon raqam yoki parol noto'g'ri
+                </div>
+
+                <button class="btn-login" id="loginBtn">Kirish</button>
+            </div>
+        </div>
+
+        <script>
+            "use strict";
+
+            const USERS = [
+                { phone: "940520008", password: "123456" },
+                { phone: "913315598", password: "123456" },
+            ];
+
+            const phoneEl = document.getElementById("phone");
+            const passEl = document.getElementById("password");
+            const errorEl = document.getElementById("loginError");
+
+            // only allow digits
+            phoneEl.addEventListener("input", () => {
+                phoneEl.value = phoneEl.value.replace(/\D/g, "").slice(0, 9);
+            });
+
+            function attempt() {
+                const phone = phoneEl.value.trim();
+                const pass = passEl.value;
+                const match = USERS.find(
+                    (u) => u.phone === phone && u.password === pass
+                );
+                if (match) {
+                    sessionStorage.setItem("ps_auth", phone);
+                    window.location.href = "index.html";
+                } else {
+                    errorEl.classList.add("show");
+                    phoneEl.classList.add("error");
+                    passEl.classList.add("error");
+                    passEl.value = "";
+                    phoneEl.focus();
+                }
+            }
+
+            document.getElementById("loginBtn").addEventListener("click", attempt);
+            [phoneEl, passEl].forEach((el) =>
+                el.addEventListener("keydown", (e) => {
+                    errorEl.classList.remove("show");
+                    el.classList.remove("error");
+                    if (e.key === "Enter") attempt();
+                })
+            );
+        </script>
+    </body>
+</html>

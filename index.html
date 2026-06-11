@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PS Klub — Vaqt boshqaruvi</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <div class="brand">
+                <div class="glyphs">
+                    <span>△</span><span>○</span><span>✕</span><span>□</span>
+                </div>
+                <div class="brand-title" id="clubName">
+                    PS Klub<small>Vaqt boshqaruvi</small>
+                </div>
+            </div>
+            <div class="stat hide-sm">
+                <span class="label">Faol</span>
+                <span class="value" id="activeCount">0</span>
+            </div>
+            <div class="stat hide-sm">
+                <span class="label">Joriy hisob</span>
+                <span class="value mono rev" id="liveTotal">0</span>
+            </div>
+            <div class="stat">
+                <span class="label">Bugungi tushum</span>
+                <span class="value mono rev" id="dailyTotal">0</span>
+            </div>
+            <button class="icon-btn" id="settingsBtn" title="Sozlamalar">
+                ⚙
+            </button>
+            <button class="icon-btn" id="logoutBtn" title="Chiqish">
+                ⏻
+            </button>
+        </header>
+
+        <main>
+            <div class="grid" id="grid"></div>
+        </main>
+
+        <!-- Settings modal -->
+        <div class="overlay" id="overlay">
+            <div class="modal">
+                <h2>Sozlamalar</h2>
+                <p class="hint">O'zgartirishlar shu kompyuterda saqlanadi.</p>
+                <div class="field">
+                    <label>Klub nomi</label>
+                    <input type="text" id="setName" placeholder="PS Klub" />
+                </div>
+                <div class="field">
+                    <label
+                        >Soatlik narx (<span id="curLabel">so'm</span>)</label
+                    >
+                    <input
+                        type="number"
+                        id="setRate"
+                        min="0"
+                        step="1000"
+                        placeholder="20000"
+                    />
+                </div>
+                <div class="field">
+                    <label>Valyuta belgisi</label>
+                    <input type="text" id="setCur" placeholder="so'm" />
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-ghost" id="closeSettings">
+                        Bekor qilish
+                    </button>
+                    <button class="btn btn-primary" id="saveSettings">
+                        Saqlash
+                    </button>
+                </div>
+                <div class="danger-zone">
+                    <button class="link-danger" id="resetDay">
+                        Bugungi tushumni nolga tushirish
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirm dialog -->
+        <div class="overlay" id="confirmOverlay">
+            <div class="modal confirm-modal">
+                <div class="confirm-icon" id="confirmIcon">⚠</div>
+                <h2 id="confirmTitle">Tasdiqlash</h2>
+                <p class="hint" id="confirmMsg"></p>
+                <div class="modal-actions">
+                    <button class="btn btn-ghost" id="confirmCancel">
+                        Bekor qilish
+                    </button>
+                    <button class="btn btn-danger" id="confirmOk">
+                        O'chirish
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            if (!sessionStorage.getItem("ps_auth")) {
+                window.location.replace("login.html");
+            }
+        </script>
+        <script src="app.js"></script>
+    </body>
+</html>
